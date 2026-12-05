@@ -2,11 +2,56 @@
   "version": 1,
   "countedAt": "2026-12-05",
   "counts": [
-    {"sku": "3878", "count": 153, "identification": "confirmed"},
-    {"sku": "3869", "count": 391, "identification": "confirmed"},
-    {"sku": "3873", "count": 138, "identification": "confirmed"},
-    {"sku": "3874", "count": 168, "identification": "probable"},
-    {"sku": "3889", "count": 118, "identification": "probable"},
-    {"sku": "4358", "count": 19, "identification": "confirmed"}
+    {
+      "sku": "3878",
+      "count": 153,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3869",
+      "count": 391,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3873",
+      "count": 138,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3874",
+      "count": 168,
+      "identification": "probable"
+    },
+    {
+      "sku": "3889",
+      "count": 118,
+      "identification": "probable"
+    },
+    {
+      "sku": "4358",
+      "count": 19,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3872",
+      "count": 128,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3897",
+      "count": 20,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3934",
+      "count": 6,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3888",
+      "count": 73,
+      "identification": "confirmed",
+      "countEstimated": true
+    }
   ]
 }

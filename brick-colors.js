@@ -187,7 +187,8 @@ const products = {
       12
     ],
     "url": "https://plus-plus.dk/products/neonbla-150-stk",
-    "verifiedAt": "2026-12-05"
+    "verifiedAt": "2026-12-05",
+    "hex": "#168fd2"
   },
   "3882": {
     "name": "Pastelblå",
@@ -199,6 +200,42 @@ const products = {
     ],
     "url": "https://plus-plus.dk/products/pastelbla-150-stk",
     "verifiedAt": "2026-12-05"
+  },
+  "3897": {
+    "name": "Limegrøn",
+    "sku": "3897",
+    "packPieces": 150,
+    "sizeMM": [
+      20,
+      12
+    ],
+    "url": "https://plus-plus.dk/products/lime-150-stk",
+    "verifiedAt": "2026-12-05",
+    "hex": "#8abb3a"
+  },
+  "3934": {
+    "name": "Æblegrøn",
+    "sku": "3934",
+    "packPieces": 150,
+    "sizeMM": [
+      20,
+      12
+    ],
+    "url": "https://plus-plus.dk/products/ablegron-150-stk",
+    "verifiedAt": "2026-12-05",
+    "hex": "#559b55"
+  },
+  "3888": {
+    "name": "Neongrøn",
+    "sku": "3888",
+    "packPieces": 150,
+    "sizeMM": [
+      20,
+      12
+    ],
+    "url": "https://plus-plus.dk/products/neongron-150-stk",
+    "verifiedAt": "2026-12-05",
+    "hex": "#00af58"
   }
 };
 // Pattern symbols are stable app IDs. HEX values are screen approximations.

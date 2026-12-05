@@ -28,7 +28,7 @@ function compute(models,inventory){
   return {code,product,required,count,identification:entry?.identification||'unconfirmed',missing:count===null?null:Math.max(0,required-count),surplus:count===null?null:Math.max(0,count-required)};
  });
  const extras=[...owned.values()].filter(item=>!usedSKUs.has(item.sku)).map(item=>({...item,product:Colors.products[item.sku]}));
- return {rows,extras,unmatched,countedTotal,requiredTotal:rows.reduce((n,r)=>n+r.required,0),modelCount:models.length,countedAt:inventory.countedAt};
+ return {rows,extras,unmatched,countedTotal,requiredTotal:rows.reduce((n,r)=>n+r.required,0),countedTotalEstimated:inventory.counts.some(item=>item.countEstimated===true),modelCount:models.length,countedAt:inventory.countedAt};
 }
 return Object.freeze({compute});
 });
