@@ -62,6 +62,21 @@
       "sku": "3885",
       "count": 91,
       "identification": "confirmed"
+    },
+    {
+      "sku": "3875",
+      "count": 144,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3891",
+      "count": 61,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3884",
+      "count": 99,
+      "identification": "probable"
     }
   ]
 }

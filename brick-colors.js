@@ -248,6 +248,30 @@ const products = {
     "url": "https://plus-plus.dk/products/neongul-150-stk",
     "verifiedAt": "2026-12-05",
     "hex": "#e9ef25"
+  },
+  "3891": {
+    "name": "Sølv",
+    "sku": "3891",
+    "packPieces": 150,
+    "sizeMM": [
+      20,
+      12
+    ],
+    "url": "https://plus-plus.dk/products/solv-150-stk",
+    "verifiedAt": "2026-12-05",
+    "hex": "#a8a9ab"
+  },
+  "3884": {
+    "name": "Neontransparent",
+    "sku": "3884",
+    "packPieces": 150,
+    "sizeMM": [
+      20,
+      12
+    ],
+    "url": "https://plus-plus.dk/products/neontransparent-150-stk",
+    "verifiedAt": "2026-12-05",
+    "hex": "#edf1ed"
   }
 };
 // Pattern symbols are stable app IDs. HEX values are screen approximations.
