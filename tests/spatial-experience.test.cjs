@@ -44,3 +44,13 @@ test('resizing preserves the active 3D scene, step and saved progress',async()=>
  a.w.dispatchEvent(new a.w.Event('resize'));await new Promise(r=>a.w.setTimeout(r,250));
  assert.equal(a.doc.getElementById('spatialView').classList.contains('hide'),false);assert.equal(a.doc.getElementById('spatialStep').textContent,step);assert.equal(a.renders.filter(r=>r.type==='dispose').length,disposals);assert.deepEqual(a.errors,[]);a.close();
 });
+
+test('3D setup and connected-part instructions identify the same official products',async()=>{
+ const a=app();await a.settle();const registry=require('../brick-colors.js');
+ const model=JSON.parse(a.w.eval('JSON.stringify(BUILDS.find(m=>m.id==="spatial50-01"))'));
+ const expected=new Set(model.scene.pieces.map(p=>registry.product(p.c).sku));
+ assert.deepEqual(new Set([...a.doc.querySelectorAll('#spatialAllCounts .brick-product')].map(e=>e.textContent.match(/Varenr. (\d+)/)[1])),expected);
+ a.click('spatialStart');const tasks=[...a.doc.querySelectorAll('#spatialTaskCounts .brick-product')];assert.ok(tasks.length>0);
+ for(const link of tasks)assert.ok(expected.has(link.textContent.match(/Varenr. (\d+)/)[1]));
+ assert.deepEqual(a.errors,[]);a.close();
+});

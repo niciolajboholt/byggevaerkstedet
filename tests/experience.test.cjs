@@ -365,7 +365,7 @@ test('solo Formula car builds attachable pieces, defers wheel rows, and resumes 
  assert.equal(a.doc.getElementById('stepTitle').textContent,'Dette stykke');
  for(let i=0;i<16;i++)a.click('next');
  assert.match(a.doc.getElementById('rowTitle').textContent,/Trin 17 af 20 · række 9 · 2 brikker/);
- assert.match(a.doc.getElementById('runs').textContent,/2 sort/);assert.doesNotMatch(a.doc.getElementById('runs').textContent,/tomme/);
+ assert.match(a.doc.getElementById('runs').textContent,/2 × Sort/);assert.doesNotMatch(a.doc.getElementById('runs').textContent,/tomme/);
  assert.match(a.doc.getElementById('taskInstruction').textContent,/sæt det fast/);
  const b=app({url:a.w.location.href,storage:snapshotStorage(a)});await b.settle();b.click('aloneStart');
  assert.equal(b.doc.getElementById('rowTitle').textContent,a.doc.getElementById('rowTitle').textContent);
@@ -392,4 +392,14 @@ test('3D category contains fifty real guides and retains search, favourites and 
  a.click('spatialBack');await a.settle();assert.equal(a.doc.getElementById('spatialView').classList.contains('hide'),true);
  const b=app({url:'https://example.test/#3d-prototyper'});await b.settle();assert.equal(b.doc.querySelectorAll('#grid .card').length,50);
  assert.deepEqual(a.errors.concat(b.errors),[]);a.close();b.close();
+});
+
+test('official color references follow 2D materials, build tasks and drawing choices',async()=>{
+ const a=app();await a.settle();a.choose('[data-id="motiver50-01"] .model-link');await a.settle();
+ const links=[...a.doc.querySelectorAll('#parts .brick-product')];assert.ok(links.length>0);
+ for(const link of links){assert.match(link.textContent,/Varenr. \d+.*150 stk/);assert.equal(new URL(link.href).hostname,'plus-plus.dk')}
+ assert.match(a.doc.getElementById('brickProductNote').textContent,/20 × 12 mm/);
+ a.click('aloneStart');assert.ok(a.doc.querySelector('#runs .brick-product'));assert.deepEqual(a.errors,[]);
+ a.w.location.hash='byg';await a.settle();assert.match(a.doc.querySelector('#pal [data-c="B"]').getAttribute('aria-label'),/Blå · varenr. 3874/);
+ assert.match(a.doc.querySelector('#pal [data-c="b"]').title,/Himmelblå · varenr. 4358/);a.close();
 });
