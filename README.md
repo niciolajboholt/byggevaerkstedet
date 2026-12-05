@@ -218,3 +218,9 @@ Kør `npm test` for katalog, geometri, planlægning, grænseflade og synkroniser
 ## Official brick colors
 
 `brick-colors.js` supplies the shared palette and official product names, 150-piece bag SKUs and source links used in all material lists, build steps, shared device instructions and drawing tooltips. See [BRICK_COLORS.md](BRICK_COLORS.md) for verified references and explicit mappings of older ambiguous labels. Product references are bundled locally; viewing guides does not require the shop.
+
+## Shared kit and counted inventory
+
+The header’s **Mine brikker** button opens a mobile-friendly dialog. `inventory-core.js` calculates the maximum per color over every catalogue pattern, every difficulty variant and every spatial scene. It excludes personal drawings and visual-only prototypes. `data/inventory.json` holds the counted quantities and identification confidence; uncounted colors remain unknown, not zero. Neonblå is a separate SKU and the 19 unidentified light-blue pieces do not reduce Himmelblå demand. The current checked catalogue needs 2,066 bricks; the counted stock is 987.
+
+Inventory is read-only and loaded on demand, independently of catalogue loading and build progress. Update `data/inventory.json` when more colors are counted. The values are shared by all devices; nothing is written to browser storage.

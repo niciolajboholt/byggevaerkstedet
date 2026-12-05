@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="categories.css">
 <link rel="stylesheet" href="spatial-builds.css?v=20261126-3">
 <link rel="stylesheet" href="cooperative.css">
+<link rel="stylesheet" href="brick-inventory.css?v=20261205-1">
 <link rel="stylesheet" href="live-sync.css">
 </head>
 <body>
@@ -24,6 +25,7 @@
 <section id="catalogueStatus" class="catalogue-status" role="status"><p id="catalogueMessage">Henter motiver…</p><button class="btn ghost hide" id="catalogueRetry" type="button">Prøv igen</button></section>
 <header class="app-header">
   <button class="logo" onclick="go('')" aria-label="Byggeværkstedet, forsiden"><img src="icon.svg" alt="" width="40" height="40"><span>Byggeværkstedet</span></button>
+  <button class="btn ghost inventory-open" id="inventoryOpen" type="button" aria-haspopup="dialog" aria-controls="inventoryDialog"><i class="ic stack-icon" aria-hidden="true"></i>Mine brikker</button>
   <div class="appearance" role="group" aria-label="Visning"><button data-theme="child" aria-pressed="true">Børn</button><button data-theme="parent" aria-pressed="false">Forældre</button></div>
 </header>
 <main id="listView">
@@ -102,7 +104,20 @@
 <dialog id="filterDialog"><div class="dialog-heading"><h2>Find dit byggeri</h2><button class="icon-button" id="filterClose" aria-label="Luk filtre"><i class="ic close-icon" aria-hidden="true"></i></button></div><label class="field-label" for="diff">Sværhedsgrad</label><select id="diff"><option value="">Alle sværhedsgrader</option><option>Let</option><option>Mellem</option><option>Svær</option></select><p class="meta">Flade motiver findes i tre sværhedsgrader. 3D-figurer har hver deres brikantal og sværhedsgrad.</p><label class="field-label" for="pieceLimit">Antal brikker</label><select id="pieceLimit"><option value="300">Alle antal</option><option value="250">Op til 250 brikker</option><option value="60">Op til 60 brikker</option><option value="120">Op til 120 brikker</option></select><h3>Tema</h3><div class="tabs" id="tabs"></div><button class="btn" id="filterApply">Vis motiver</button></dialog>
 <dialog id="overviewDialog"><div class="dialog-heading"><h2 id="overviewTitle">Hele figuren</h2><button class="icon-button" id="overviewClose" aria-label="Luk overblik"><i class="ic close-icon" aria-hidden="true"></i></button></div><canvas id="fullCanvas" role="img" aria-label="Hele figuren med byggernes dele"></canvas><p id="overviewLegend" class="meta"></p></dialog>
 <dialog id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText"><h2 id="confirmTitle">Er du sikker?</h2><p id="confirmText"></p><div class="row"><button class="btn ghost" id="confirmCancel" autofocus>Annuller</button><button class="btn" id="confirmAccept">Fortsæt</button></div></dialog>
+<dialog id="inventoryDialog" class="inventory-dialog" aria-labelledby="inventoryTitle" aria-describedby="inventoryIntro">
+  <div class="dialog-heading"><h2 id="inventoryTitle">Mine brikker</h2><button class="btn ghost" id="inventoryClose" type="button" autofocus>Luk</button></div>
+  <p id="inventoryIntro" class="sub">Et fælles brikkesæt til alle motiver – ét ad gangen.</p>
+  <p id="inventoryMessage" role="status"></p><button class="btn ghost" id="inventoryRetry" type="button" hidden>Prøv igen</button>
+  <div id="inventoryContent" hidden>
+    <div id="inventorySummary" class="inventory-summary"></div><p id="inventoryScope" class="meta"></p>
+    <table class="inventory-table"><caption class="sr">Minimumsbehov og optalt beholdning pr. farve</caption><thead><tr><th scope="col">Farve</th><th scope="col">Behov</th><th scope="col">Optalt</th><th scope="col">Status</th></tr></thead><tbody id="inventoryRows"></tbody></table>
+    <section id="inventoryExtraSection"><h3>Andre optalte brikker</h3><ul id="inventoryExtras" class="inventory-extras"></ul></section>
+    <div class="inventory-method"><p>Behovet er det største antal af hver farve i et enkelt motiv eller en sværhedsvariant. Det er ikke summen af alle motiver. Egne tegninger og billedprototyper er ikke medregnet.</p><p>“Ikke optalt” betyder ukendt beholdning. Ekstra hvide brikker kan ikke dække manglende brikker i en anden farve. Blå er foreløbigt matchet til almindelig Blå; neonblå holdes separat.</p><p id="inventoryProductNote"></p><p id="inventoryCountedAt"></p></div>
+  </div>
+</dialog>
 <script src="brick-colors.js?v=20261205-1"></script>
+<script src="inventory-core.js?v=20261205-1"></script>
+<script src="brick-inventory.js?v=20261205-1"></script>
 <script src="spatial-core.js?v=20261127-1"></script>
 <script src="catalogue.js?v=20261126-3"></script>
 <script src="assembly-steps.js?v=20261125-2"></script>
@@ -787,6 +802,7 @@ function loadSpatialRenderer(){
 }
 SpatialBuilds.init({palette:COLORS,loadRenderer:loadSpatialRenderer,navigate:go,toggleFavorite,isFavorite:id=>likes.has(id),confirm:confirmAction,createLive:async(model,settings)=>{cur=model;team.n=settings.builderCount;team.names=settings.names.map(n=>n.slice(0,40));team.smallest=settings.smallest;team.split=settings.smallest==null?'even':'small';saveTeam();await LiveSyncUI.beginCreate()}});
 const categoryExplorer=CategoriesExplorer.create({container:$("themeTiles"),getBuilds:allBuilds,getCategories:()=>CATS,draw:drawGrid,onSelect:c=>{tab=c;renderTabs();renderList()}});
+BrickInventory.init({getModels:()=>BUILDS});
 async function loadCatalogue(){
   $("catalogueRetry").disabled=true;$("catalogueRetry").classList.add("hide");$("catalogueStatus").setAttribute("role","status");$("catalogueMessage").textContent="Henter motiver…";
   try{
