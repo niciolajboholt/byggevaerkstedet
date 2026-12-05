@@ -7,6 +7,6 @@
     {"sku": "3873", "count": 138, "identification": "confirmed"},
     {"sku": "3874", "count": 168, "identification": "probable"},
     {"sku": "3889", "count": 118, "identification": "probable"},
-    {"label": "Meget lyseblå – farven skal afklares", "count": 19}
+    {"sku": "4358", "count": 19, "identification": "confirmed"}
   ]
 }

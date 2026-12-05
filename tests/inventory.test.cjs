@@ -20,8 +20,9 @@ test('requirements take the maximum across base, difficulty and 3D, never their 
  assert.equal(r.rows.find(x=>x.code==='N').count,null);assert.equal(r.rows.find(x=>x.code==='N').missing,null);
 });
 test('neon and unidentified light-blue stock never satisfy another SKU demand',()=>{
- const r=Core.compute(models,stock);assert.equal(r.rows.find(x=>x.code==='b').count,null);
- assert.deepEqual(r.extras.map(x=>[x.sku,x.count]),[['3889',118]]);assert.equal(r.unmatched[0].count,19);
+ const r=Core.compute(models,stock);assert.equal(r.rows.find(x=>x.code==='b').count,19);assert.equal(r.rows.find(x=>x.code==='b').missing,95);
+ assert.deepEqual(r.extras.map(x=>[x.sku,x.count]),[['3889',118]]);assert.equal(r.unmatched.length,0);
+ const unknown=Core.compute(models,{version:1,counts:[{label:'Uafklaret lyseblå',count:19}]});assert.equal(unknown.rows.find(x=>x.code==='b').count,null);assert.equal(unknown.unmatched[0].count,19);
  assert.equal(r.rows.find(x=>x.code==='B').count,168);
  for(const counts of [[{sku:'3874',count:-1}],[{sku:'bad',count:2}],[{sku:'3874',count:1},{sku:'3874',count:2}]])assert.throws(()=>Core.compute(models,{version:1,counts}));
 });
@@ -49,8 +50,8 @@ test('inventory dialog shows exact totals, unknown colors, product references an
  const blue=[...a.d.querySelectorAll('#inventoryRows tr')].find(row=>row.textContent.includes('Varenr. 3874'));
  assert.match(blue.textContent,/166168Farve vurderet2 i overskud/);
  const light=[...a.d.querySelectorAll('#inventoryRows tr')].find(row=>row.textContent.includes('Varenr. 4358'));
- assert.match(light.textContent,/114Ikke optaltAfventer optælling/);
- assert.match(a.d.getElementById('inventoryExtras').textContent,/NeonblåVarenr\. 3889/);assert.match(a.d.getElementById('inventoryExtras').textContent,/19 stk\./);
+ assert.match(light.textContent,/11419Mangler 95/);
+ assert.match(a.d.getElementById('inventoryExtras').textContent,/NeonblåVarenr\. 3889/);assert.doesNotMatch(a.d.getElementById('inventoryExtras').textContent,/19 stk\./);
  a.click('inventoryClose');assert.equal(a.d.getElementById('inventoryDialog').open,false);assert.equal(a.d.activeElement.id,'inventoryOpen');
  assert.deepEqual({hash:a.w.location.hash,storage:JSON.stringify(a.w.localStorage),step:a.d.getElementById('rowTitle').textContent},before);
  assert.deepEqual(a.errors,[]);a.close();

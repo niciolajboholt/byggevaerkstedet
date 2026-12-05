@@ -221,6 +221,6 @@ Kør `npm test` for katalog, geometri, planlægning, grænseflade og synkroniser
 
 ## Shared kit and counted inventory
 
-The header’s **Mine brikker** button opens a mobile-friendly dialog. `inventory-core.js` calculates the maximum per color over every catalogue pattern, every difficulty variant and every spatial scene. It excludes personal drawings and visual-only prototypes. `data/inventory.json` holds the counted quantities and identification confidence; uncounted colors remain unknown, not zero. Neonblå is a separate SKU and the 19 unidentified light-blue pieces do not reduce Himmelblå demand. The current checked catalogue needs 2,066 bricks; the counted stock is 987.
+The header’s **Mine brikker** button opens a mobile-friendly dialog. `inventory-core.js` calculates the maximum per color over every catalogue pattern, every difficulty variant and every spatial scene. It excludes personal drawings and visual-only prototypes. `data/inventory.json` holds the counted quantities and identification confidence; uncounted colors remain unknown, not zero. Neonblå is a separate SKU. The 19 light-blue pieces are identified as Himmelblå (4358), leaving 95 short of the 114 required. The current checked catalogue needs 2,066 bricks; the counted stock is 987.
 
 Inventory is read-only and loaded on demand, independently of catalogue loading and build progress. Update `data/inventory.json` when more colors are counted. The values are shared by all devices; nothing is written to browser storage.
