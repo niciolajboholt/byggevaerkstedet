@@ -236,6 +236,18 @@ const products = {
     "url": "https://plus-plus.dk/products/neongron-150-stk",
     "verifiedAt": "2026-12-05",
     "hex": "#00af58"
+  },
+  "3885": {
+    "name": "Neongul",
+    "sku": "3885",
+    "packPieces": 150,
+    "sizeMM": [
+      20,
+      12
+    ],
+    "url": "https://plus-plus.dk/products/neongul-150-stk",
+    "verifiedAt": "2026-12-05",
+    "hex": "#e9ef25"
   }
 };
 // Pattern symbols are stable app IDs. HEX values are screen approximations.

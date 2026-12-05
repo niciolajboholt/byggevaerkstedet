@@ -34,7 +34,7 @@
     },
     {
       "sku": "3872",
-      "count": 128,
+      "count": 131,
       "identification": "confirmed"
     },
     {
@@ -52,6 +52,16 @@
       "count": 73,
       "identification": "confirmed",
       "countEstimated": true
+    },
+    {
+      "sku": "3870",
+      "count": 131,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3885",
+      "count": 91,
+      "identification": "confirmed"
     }
   ]
 }
