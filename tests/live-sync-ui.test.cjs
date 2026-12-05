@@ -179,3 +179,12 @@ test('failed spatial room creation preserves usable local setup and reports the 
  a.w.fetch=async()=>{throw Error('offline')};a.click('spatialCreateLive');await a.until(()=>/Forbindelsen er afbrudt/.test(a.doc.getElementById('spatialNotice').textContent));
  assert.equal(a.doc.getElementById('spatialView').classList.contains('hide'),false);assert.equal(a.doc.getElementById('spatialStart').disabled,false);assert.equal(a.doc.getElementById('detailView').classList.contains('hide'),true);assert.deepEqual(a.errors,[]);a.close();
 });
+
+test('both connected devices show official product numbers for their own task',async()=>{
+ const {a,b}=await pair();
+ for(const device of [a,b]){
+  const links=[...device.doc.querySelectorAll('#runs .brick-product')];assert.ok(links.length>0);
+  for(const link of links){assert.match(link.textContent,/Varenr. \d+/);assert.equal(new URL(link.href).hostname,'plus-plus.dk')}
+ }
+ assert.deepEqual([...a.errors,...b.errors],[]);a.close();b.close();
+});

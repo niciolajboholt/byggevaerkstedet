@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#1f2430">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=20261205-1">
 <link rel="stylesheet" href="categories.css">
 <link rel="stylesheet" href="spatial-builds.css?v=20261126-3">
 <link rel="stylesheet" href="cooperative.css">
@@ -66,7 +66,7 @@
       </div>
       <div id="assembleBox" class="hide"><h2>Saml figuren</h2><p id="assembleText"></p><button class="btn" id="assembleGo">Vis samlingen</button></div>
       <div id="stepBox" class="hide"><div class="step-heading"><h2 id="stepTitle">Denne række</h2><button class="text-button" id="all">Vis hele</button></div><canvas id="rowPieces" aria-label="Brikkerne i den aktuelle række" role="img"></canvas><p class="meta" id="rowHint">Fra venstre mod højre · drej brikkerne som vist.</p><div class="runs" id="runs"></div></div>
-      <div id="materials"><h2 id="partsTitle">Det skal du bruge</h2><div class="parts" id="parts"></div><p class="meta" id="total"></p></div>
+      <div id="materials"><h2 id="partsTitle">Det skal du bruge</h2><div class="parts" id="parts"></div><p class="meta" id="total"></p><p class="meta brick-product-note" id="brickProductNote"></p></div>
       <p id="buildTip" class="meta hide"></p>
       <button class="btn start-button" id="aloneStart">Start byggeriet<i class="ic arrow-right" aria-hidden="true"></i></button>
       <p class="meta" id="resumeInfo" role="status"></p><button class="btn ghost hide" id="restartBuild">Start forfra</button>
@@ -102,6 +102,7 @@
 <dialog id="filterDialog"><div class="dialog-heading"><h2>Find dit byggeri</h2><button class="icon-button" id="filterClose" aria-label="Luk filtre"><i class="ic close-icon" aria-hidden="true"></i></button></div><label class="field-label" for="diff">Sværhedsgrad</label><select id="diff"><option value="">Alle sværhedsgrader</option><option>Let</option><option>Mellem</option><option>Svær</option></select><p class="meta">Flade motiver findes i tre sværhedsgrader. 3D-figurer har hver deres brikantal og sværhedsgrad.</p><label class="field-label" for="pieceLimit">Antal brikker</label><select id="pieceLimit"><option value="300">Alle antal</option><option value="250">Op til 250 brikker</option><option value="60">Op til 60 brikker</option><option value="120">Op til 120 brikker</option></select><h3>Tema</h3><div class="tabs" id="tabs"></div><button class="btn" id="filterApply">Vis motiver</button></dialog>
 <dialog id="overviewDialog"><div class="dialog-heading"><h2 id="overviewTitle">Hele figuren</h2><button class="icon-button" id="overviewClose" aria-label="Luk overblik"><i class="ic close-icon" aria-hidden="true"></i></button></div><canvas id="fullCanvas" role="img" aria-label="Hele figuren med byggernes dele"></canvas><p id="overviewLegend" class="meta"></p></dialog>
 <dialog id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText"><h2 id="confirmTitle">Er du sikker?</h2><p id="confirmText"></p><div class="row"><button class="btn ghost" id="confirmCancel" autofocus>Annuller</button><button class="btn" id="confirmAccept">Fortsæt</button></div></dialog>
+<script src="brick-colors.js?v=20261205-1"></script>
 <script src="spatial-core.js?v=20261127-1"></script>
 <script src="catalogue.js?v=20261126-3"></script>
 <script src="assembly-steps.js?v=20261125-2"></script>
@@ -109,18 +110,13 @@
 <script src="cooperative.js?v=20261125-2"></script>
 <script src="model-3d.js?v=20261124-3"></script>
 <script src="categories.js?v=20261126-3"></script>
-<script src="spatial-builds.js?v=20261127-1"></script>
+<script src="spatial-builds.js?v=20261205-1"></script>
 <script src="vendor/qrcode-generator.js"></script>
 <script src="live-sync-client.js?v=20261126-3"></script>
-<script src="live-sync-ui.js?v=20261126-3"></script>
+<script src="live-sync-ui.js?v=20261205-1"></script>
 <script>
 
-const COLORS = {
-  r:["Mørkerød","#941b2b"], A:["Okkerguld","#c59616"],
-  R:["Rød","#d8383a"], O:["Orange","#ff8a1f"], Y:["Gul","#f3d24a"], G:["Grøn","#3f9a4e"], g:["Mørkegrøn","#1f7a3a"],
-  B:["Blå","#2e5f99"], b:["Lyseblå","#7cc8f5"], P:["Lilla","#8e5bd8"], p:["Lyserød","#ff8fc0"], W:["Hvid","#ffffff"],
-  K:["Sort","#2a2a2e"], N:["Brun","#8a5a33"], T:["Hudfarve","#f0cca6"], S:["Grå","#9aa1ab"]
-};
+const COLORS = BrickColors.palette;
 const CATS = ["Alle", "50 nye", "Likede", "Egne"];
 
 const BUILDS = [];
@@ -382,7 +378,8 @@ function rowRuns(b,y){
 function renderParts(counts,title){
   const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]), n=entries.reduce((t,e)=>t+e[1],0);
   $("partsTitle").textContent=title;
-  $("parts").innerHTML=entries.map(([k,n])=>`<div class="part"><span class="sw" style="background:${COLORS[k][1]}"></span>${n} × ${COLORS[k][0]}</div>`).join("");
+  $("brickProductNote").textContent=BrickColors.note;
+  $("parts").innerHTML=entries.map(([k,n])=>`<div class="part">${BrickColors.material(k,n)}</div>`).join("");
   $("total").textContent=`I alt ${n} brikker i ${entries.length} farve${entries.length===1?"":"r"}.`;
 }
 // Cut rows into parts whose brick counts follow the weights as closely as possible.
@@ -485,7 +482,7 @@ function stepUi(rowTitle,row,finished,firstDisabled,lastLabel,progress){
     drawRowPieces(row);
     $("runs").innerHTML=rowRuns(cur,row).map(([ch,n])=>ch==="."?
       `<div class="run gap">${n} tom${n>1?"me":""} plads${n>1?"er":""}</div>`:
-      `<div class="run"><span class="sw" style="background:${COLORS[ch][1]}"></span>${n} ${COLORS[ch][0].toLowerCase()}</div>`).join("");
+      `<div class="run">${BrickColors.material(ch,n)}</div>`).join("");
   }
 }
 const assemblyCache=new WeakMap();
@@ -510,7 +507,7 @@ function renderAlone(){
     $("rowTitle").textContent=`Trin ${step+1} af ${h} · række ${task.row+1} · ${task.n} ${task.n===1?"brik":"brikker"}`;
     drawRowPieces(task.row,task.tiles);
     $("rowPieces").setAttribute("aria-label",`${task.n} brikker til dette stykke. Retning og farver er vist nedenfor.`);
-    $("runs").innerHTML=Object.entries(task.counts).map(([c,n])=>`<div class="run"><span class="sw" style="background:${COLORS[c][1]}"></span>${n} ${COLORS[c][0].toLowerCase()}</div>`).join("");
+    $("runs").innerHTML=Object.entries(task.counts).map(([c,n])=>`<div class="run">${BrickColors.material(c,n)}</div>`).join("");
     $("rowHint").textContent="Fra venstre mod højre · drej brikkerne som vist.";
     $("taskInstruction").textContent=task.startsSection?(task.section===1?"Byg det fremhævede stykke. Det er starten på din model.":"Dit eget motiv har adskilte dele. Start denne del for sig; den kan ikke sættes fast på den første."):"Byg det fremhævede stykke, og sæt det fast på de farvede brikker. Grå brikker kommer senere.";
   }else{
@@ -630,7 +627,7 @@ let size=16, grid=[], color="R", history=[], editing=null, painting=false, curso
 function rememberDrawing(){history.push(JSON.stringify({size,grid}));if(history.length>50)history.shift()}
 function newGrid(n){size=n;grid=Array.from({length:n},()=>Array(n).fill("."))}
 function renderPal(){
-  $("pal").innerHTML=Object.entries(COLORS).map(([k,[n,c]])=>`<button aria-label="${n}" title="${n}" data-c="${k}" class="${k===color?"on":""}" style="background:${c}"></button>`).join("")+
+  $("pal").innerHTML=Object.entries(COLORS).map(([k,[n,c]])=>`<button aria-label="${BrickColors.description(k)}" title="${BrickColors.description(k)}" data-c="${k}" class="${k===color?"on":""}" style="background:${c}"></button>`).join("")+
     `<button aria-label="Viskelæder" title="Viskelæder" data-c="." class="${color==="."?"on":""}" style="background:#fff;font-size:18px">Visk</button>`;
   $("pal").querySelectorAll("button").forEach(b=>b.onclick=()=>{color=b.dataset.c;renderPal()});
 }
@@ -643,7 +640,7 @@ function drawPad(){
     const ctx=$("pad").getContext("2d"),x=geo.ox+cursorX*geo.cell,y=geo.oy+cursorY*geo.cell;
     ctx.strokeStyle="#164ddd";ctx.lineWidth=3;ctx.strokeRect(x,y,geo.cell,geo.cell);
   }
-  $("padStatus").textContent=`Række ${cursorY+1}, kolonne ${cursorX+1}: ${grid[cursorY][cursorX]==="."?"tom":COLORS[grid[cursorY][cursorX]][0]}. Valgt: ${color==="."?"viskelæder":COLORS[color][0]}.`;
+  $("padStatus").textContent=`Række ${cursorY+1}, kolonne ${cursorX+1}: ${grid[cursorY][cursorX]==="."?"tom":BrickColors.description(grid[cursorY][cursorX])}. Valgt: ${color==="."?"viskelæder":BrickColors.description(color)}.`;
 }
 function cellAt(e){
   const r=$("pad").getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;

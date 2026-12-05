@@ -151,7 +151,7 @@ function drawTaskMaterials(task){
  cv.width=css*dpr;cv.height=h*dpr;cv.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
  task.tiles.forEach((k,i)=>drawBrick(ctx,4+(i%cols)*(css/cols)+u*2,Math.floor(i/cols)*45+12,u,{...k,x:0,y:0},false));
  cv.setAttribute('aria-label',`${task.n} ${unit(task.n)} til din opgave. Farver og antal står i listen.`);
- $id('runs').innerHTML=Object.entries(task.counts).map(([c,n])=>`<div class="run"><span class="sw" style="background:${COLORS[c][1]}"></span>${n} ${COLORS[c][0].toLowerCase()}</div>`).join('');
+ $id('runs').innerHTML=Object.entries(task.counts).map(([c,n])=>`<div class="run">${BrickColors.material(c,n)}</div>`).join('');
 }
 async function beginCreate(){
  if(busy||!cur)return;

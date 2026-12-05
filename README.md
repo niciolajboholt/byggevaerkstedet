@@ -214,3 +214,7 @@ Byg alene, på skift på samme iPad eller i et live-rum på flere enheder. Alene
 `spatial-core.js` kontrollerer hele brikker, overlap, tap/not-samlinger, fri indføringsretning og modellens nominelle balance. De 50 figurer er digitalt kontrolleret, men ikke fysisk prøvebygget. Materialetolerancer og samlingernes faktiske styrke er ikke afprøvet. De tidligere illustrationsprototyper bruges ikke som byggevejledninger.
 
 Kør `npm test` for katalog, geometri, planlægning, grænseflade og synkronisering. Kildegeometri og dokumentation ligger i `spatial50/`. Byg 3D-viseren med `npm run build:spatial`.
+
+## Official brick colors
+
+`brick-colors.js` supplies the shared palette and official product names, 150-piece bag SKUs and source links used in all material lists, build steps, shared device instructions and drawing tooltips. See [BRICK_COLORS.md](BRICK_COLORS.md) for verified references and explicit mappings of older ambiguous labels. Product references are bundled locally; viewing guides does not require the shop.
