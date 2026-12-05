@@ -187,7 +187,8 @@ const products = {
       12
     ],
     "url": "https://plus-plus.dk/products/neonbla-150-stk",
-    "verifiedAt": "2026-12-05"
+    "verifiedAt": "2026-12-05",
+    "hex": "#168fd2"
   },
   "3882": {
     "name": "Pastelblå",
@@ -199,6 +200,78 @@ const products = {
     ],
     "url": "https://plus-plus.dk/products/pastelbla-150-stk",
     "verifiedAt": "2026-12-05"
+  },
+  "3897": {
+    "name": "Limegrøn",
+    "sku": "3897",
+    "packPieces": 150,
+    "sizeMM": [
+      20,
+      12
+    ],
+    "url": "https://plus-plus.dk/products/lime-150-stk",
+    "verifiedAt": "2026-12-05",
+    "hex": "#8abb3a"
+  },
+  "3934": {
+    "name": "Æblegrøn",
+    "sku": "3934",
+    "packPieces": 150,
+    "sizeMM": [
+      20,
+      12
+    ],
+    "url": "https://plus-plus.dk/products/ablegron-150-stk",
+    "verifiedAt": "2026-12-05",
+    "hex": "#559b55"
+  },
+  "3888": {
+    "name": "Neongrøn",
+    "sku": "3888",
+    "packPieces": 150,
+    "sizeMM": [
+      20,
+      12
+    ],
+    "url": "https://plus-plus.dk/products/neongron-150-stk",
+    "verifiedAt": "2026-12-05",
+    "hex": "#00af58"
+  },
+  "3885": {
+    "name": "Neongul",
+    "sku": "3885",
+    "packPieces": 150,
+    "sizeMM": [
+      20,
+      12
+    ],
+    "url": "https://plus-plus.dk/products/neongul-150-stk",
+    "verifiedAt": "2026-12-05",
+    "hex": "#e9ef25"
+  },
+  "3891": {
+    "name": "Sølv",
+    "sku": "3891",
+    "packPieces": 150,
+    "sizeMM": [
+      20,
+      12
+    ],
+    "url": "https://plus-plus.dk/products/solv-150-stk",
+    "verifiedAt": "2026-12-05",
+    "hex": "#a8a9ab"
+  },
+  "3884": {
+    "name": "Neontransparent",
+    "sku": "3884",
+    "packPieces": 150,
+    "sizeMM": [
+      20,
+      12
+    ],
+    "url": "https://plus-plus.dk/products/neontransparent-150-stk",
+    "verifiedAt": "2026-12-05",
+    "hex": "#edf1ed"
   }
 };
 // Pattern symbols are stable app IDs. HEX values are screen approximations.

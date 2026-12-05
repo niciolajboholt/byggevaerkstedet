@@ -2,11 +2,81 @@
   "version": 1,
   "countedAt": "2026-12-05",
   "counts": [
-    {"sku": "3878", "count": 153, "identification": "confirmed"},
-    {"sku": "3869", "count": 391, "identification": "confirmed"},
-    {"sku": "3873", "count": 138, "identification": "confirmed"},
-    {"sku": "3874", "count": 168, "identification": "probable"},
-    {"sku": "3889", "count": 118, "identification": "probable"},
-    {"label": "Meget lyseblå – farven skal afklares", "count": 19}
+    {
+      "sku": "3878",
+      "count": 153,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3869",
+      "count": 391,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3873",
+      "count": 138,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3874",
+      "count": 168,
+      "identification": "probable"
+    },
+    {
+      "sku": "3889",
+      "count": 118,
+      "identification": "probable"
+    },
+    {
+      "sku": "4358",
+      "count": 19,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3872",
+      "count": 131,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3897",
+      "count": 20,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3934",
+      "count": 6,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3888",
+      "count": 73,
+      "identification": "confirmed",
+      "countEstimated": true
+    },
+    {
+      "sku": "3870",
+      "count": 131,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3885",
+      "count": 91,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3875",
+      "count": 144,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3891",
+      "count": 61,
+      "identification": "confirmed"
+    },
+    {
+      "sku": "3884",
+      "count": 99,
+      "identification": "probable"
+    }
   ]
 }
