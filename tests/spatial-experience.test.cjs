@@ -54,3 +54,9 @@ test('3D setup and connected-part instructions identify the same official produc
  for(const link of tasks)assert.ok(expected.has(link.textContent.match(/Varenr. (\d+)/)[1]));
  assert.deepEqual(a.errors,[]);a.close();
 });
+
+test('spatial preparation compares every physical brick with the counted stock',async()=>{
+ const a=app({url:'https://example.test/#m-spatial50-11'});await a.settle();const summary=a.doc.getElementById('spatialAvailability');
+ assert.equal(summary.dataset.state,'enough');assert.match(a.doc.querySelector('#spatialAllCounts [data-stock-color="b"]').textContent,/9 × Himmelblå.*19 optalt · ✓ Nok/);
+ assert.equal(a.doc.querySelectorAll('#spatialAllCounts .figure-stock').length,6);a.click('spatialStart');await a.settle();assert.equal(summary.hidden,true);assert.equal(a.doc.querySelectorAll('#spatialAllCounts .figure-stock').length,0);assert.deepEqual(a.errors,[]);a.close();
+});

@@ -33,6 +33,53 @@ async function load(){
   $('inventoryMessage').setAttribute('role','alert');$('inventoryMessage').textContent='Brikkeoverblikket kunne ikke hentes. Dine byggerier er bevaret.';$('inventoryRetry').hidden=false;
  }
 }
+// A single read-only stock lookup is shared across figure openings. A failed
+// request is never treated as zero stock; switching difficulty invalidates old results.
+let stockPromise=null;
+const availabilityGenerations=new WeakMap();
+function getStock(){
+ if(!stockPromise)stockPromise=Promise.resolve().then(async()=>{
+  const response=await (options.fetch||root.fetch)('data/inventory.json',{cache:'no-cache'});
+  if(!response.ok)throw Error('Inventory unavailable');
+  const data=await response.json();root.InventoryCore.compareCounts({},data);return data;
+ }).catch(error=>{stockPromise=null;throw error});
+ return stockPromise;
+}
+function clearAvailability(summary,container){
+ availabilityGenerations.set(summary,(availabilityGenerations.get(summary)||0)+1);
+ summary.hidden=true;summary.replaceChildren();delete summary.dataset.state;
+ if(container)container.querySelectorAll('.figure-stock').forEach(el=>el.remove());
+}
+function renderAvailability(counts,container,summary){
+ const generation=(availabilityGenerations.get(summary)||0)+1;availabilityGenerations.set(summary,generation);
+ summary.hidden=false;summary.dataset.state='loading';summary.textContent='Tjekker dine optalte brikker…';
+ const slots=new Map([...container.querySelectorAll('[data-stock-color]')].map(el=>[el.dataset.stockColor,el]));
+ for(const el of slots.values())el.querySelector('.figure-stock')?.remove();
+ getStock().then(data=>{
+  if(availabilityGenerations.get(summary)!==generation)return;
+  const report=root.InventoryCore.compareCounts(counts,data);summary.dataset.state=report.status;
+  const headings={enough:'✓ Du har nok brikker',missing:'Du mangler brikker',unknown:'Kan ikke bekræftes endnu'};
+  const details={enough:'Alle nødvendige farver er optalt og dækker figuren.',missing:'Mindst én optalt farve mangler brikker.',unknown:'En eller flere farver har et ukendt eller foreløbigt antal.'};
+  summary.innerHTML=`<strong>${headings[report.status]}</strong><span>${details[report.status]} Ét motiv ad gangen.</span>`;
+  for(const row of report.rows){
+   const label=slots.get(row.code)?.querySelector('.brick-material-label');if(!label)continue;
+   const el=document.createElement('span');el.className='figure-stock';el.dataset.state=row.status;
+   if(row.count===null)el.textContent='Antal ikke verificeret';
+   else if(!row.verified){
+    const caveat=row.identification!=='confirmed'?'Farve vurderet':'Foreløbig optælling';
+    el.textContent=`${row.estimated?'ca. ':''}${number(row.count)} optalt · ${caveat}${row.missing?` · muligvis ${number(row.missing)} for få`:''}`;
+   }else el.textContent=`${number(row.count)} optalt · ${row.missing?`Mangler ${number(row.missing)}`:'✓ Nok'}`;
+   label.append(el);
+  }
+ }).catch(()=>{
+  if(availabilityGenerations.get(summary)!==generation)return;
+  summary.dataset.state='unknown';summary.textContent='Brikkebeholdningen kunne ikke hentes. Antal ikke verificeret.';
+  for(const slot of slots.values()){
+   const label=slot.querySelector('.brick-material-label');if(label){const el=document.createElement('span');el.className='figure-stock';el.dataset.state='unknown';el.textContent='Antal ikke verificeret';label.append(el)}
+  }
+  const retry=document.createElement('button');retry.type='button';retry.className='text-button';retry.textContent='Prøv igen';retry.onclick=()=>renderAvailability(counts,container,summary);summary.append(retry);
+ });
+}
 function open(){opener=document.activeElement;$('inventoryDialog').showModal();load()}
 function init(next){
  options=next;
@@ -42,5 +89,5 @@ function init(next){
  $('inventoryDialog').addEventListener('close',()=>{++request;opener?.focus()});
  $('inventoryProductNote').textContent=root.BrickColors.note;
 }
-root.BrickInventory=Object.freeze({init});
+root.BrickInventory=Object.freeze({init,renderAvailability,clearAvailability});
 })(globalThis);
