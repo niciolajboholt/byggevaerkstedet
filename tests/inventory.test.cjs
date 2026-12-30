@@ -32,9 +32,9 @@ test('neon and unidentified light-blue stock never satisfy another SKU demand',(
  for(const counts of [[{sku:'3874',count:-1}],[{sku:'bad',count:2}],[{sku:'3874',count:1},{sku:'3874',count:2}]])assert.throws(()=>Core.compute(models,{version:1,counts}));
 });
 const html=fs.readFileSync(require.resolve('../index.html'),'utf8').replace(/<script src="([^"]+)"><\/script>/g,(_,src)=>'<script>'+fs.readFileSync(new URL('../'+src,`file://${__filename}`),'utf8')+'</script>');
-function app(){
- let fail=false;const errors=[],vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e));
- const dom=new JSDOM(html,{url:'https://example.test/#m-tema62-tiny-sailboat',runScripts:'dangerously',virtualConsole:vc,beforeParse(w){
+function app({hash='#m-tema62-tiny-sailboat',failInitially=false}={}){
+ let fail=failInitially;const errors=[],vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e));
+ const dom=new JSDOM(html,{url:'https://example.test/'+hash,runScripts:'dangerously',virtualConsole:vc,beforeParse(w){
   w.fetch=async url=>{
    if(String(url).includes('inventory')&&fail)return{ok:false};
    return {ok:true,json:async()=>JSON.parse(fs.readFileSync(new URL('../'+url,`file://${__filename}`),'utf8'))};
@@ -67,5 +67,32 @@ test('inventory fetch failure can retry without hiding the usable catalogue',asy
  assert.equal(a.d.getElementById('inventoryMessage').getAttribute('role'),'alert');assert.equal(a.d.getElementById('inventoryRetry').hidden,false);
  assert.equal(a.d.getElementById('catalogueStatus').classList.contains('hide'),true);
  a.fail(false);a.click('inventoryRetry');await a.settle();assert.equal(a.d.getElementById('inventoryContent').hidden,false);assert.equal(a.d.getElementById('inventoryRetry').hidden,true);
+ assert.deepEqual(a.errors,[]);a.close();
+});
+
+test('selected figure checks actual requirements by exact SKU without trusting unknown, estimated or probable stock',()=>{
+ const report=Core.compareCounts({Y:111,N:8,K:7,R:4},stock);
+ assert.equal(report.status,'unknown');assert.deepEqual(report.rows.map(r=>[r.code,r.required,r.count,r.status]),[['Y',111,131,'enough'],['N',8,null,'unknown'],['K',7,153,'enough'],['R',4,138,'enough']]);
+ assert.equal(Core.compareCounts({W:24,R:31},stock).status,'enough');
+ const shortage=Core.compareCounts({b:24,B:38,N:8},stock);assert.equal(shortage.status,'missing');assert.equal(shortage.rows[0].missing,5);assert.equal(shortage.rows[1].status,'provisional');assert.equal(shortage.rows[2].missing,null);
+ const zeros=Core.compareCounts({Y:1,B:5},{version:1,counts:[{sku:'3870',count:0,identification:'confirmed'},{sku:'3874',count:20,identification:'confirmed',countEstimated:true}]});
+ assert.equal(zeros.status,'missing');assert.equal(zeros.rows[0].missing,1);assert.equal(zeros.rows[1].status,'provisional');
+ assert.throws(()=>Core.compareCounts({Z:1},stock));assert.throws(()=>Core.compareCounts({Y:-1},stock));
+});
+test('lynmus material list shows stock for the chosen variant and removes it when building starts',async()=>{
+ const a=app({hash:'#m-lynmus?level=hard'});await a.settle();
+ const summary=a.d.getElementById('figureAvailability');const row=c=>a.d.querySelector(`#parts [data-stock-color="${c}"]`).textContent;
+ assert.equal(summary.dataset.state,'unknown');assert.match(row('Y'),/111 × Gul.*131 optalt · ✓ Nok/);assert.match(row('N'),/8 × Brun.*Antal ikke verificeret/);assert.match(row('K'),/7 × Sort.*153 optalt/);assert.match(row('R'),/4 × Rød.*138 optalt/);
+ a.d.querySelector('[data-level="easy"]').click();await a.settle();assert.match(row('Y'),/45 × Gul.*131 optalt/);assert.match(row('N'),/6 × Brun.*Antal ikke verificeret/);
+ a.d.querySelector('#modeBar [data-mode="together"]').click();await a.settle();assert.equal(summary.hidden,false);assert.match(row('Y'),/45 × Gul.*131 optalt/);
+ a.click('teamStart');await a.settle();assert.equal(summary.hidden,true);assert.equal(a.d.querySelectorAll('#parts .figure-stock').length,0);
+ assert.deepEqual(a.errors,[]);a.close();
+});
+test('known shortage, sufficient figure and failed inventory lookup are distinct, retry restores the result',async()=>{
+ const a=app({hash:'#m-tema62-cruise-liner?level=hard',failInitially:true});await a.settle();const summary=a.d.getElementById('figureAvailability');
+ assert.match(summary.textContent,/kunne ikke hentes/);assert.match(a.d.querySelector('#parts [data-stock-color="b"]').textContent,/Antal ikke verificeret/);assert.equal(a.d.getElementById('aloneStart').disabled,false);
+ a.fail(false);summary.querySelector('button').click();await a.settle();assert.equal(summary.dataset.state,'missing');assert.match(a.d.querySelector('#parts [data-stock-color="b"]').textContent,/19 optalt · Mangler 5/);
+ a.w.location.hash='#m-nissehue?level=easy';await a.settle();assert.equal(summary.dataset.state,'enough');assert.match(summary.textContent,/Du har nok brikker/);
+ a.click('aloneStart');await a.settle();assert.equal(summary.hidden,true);assert.equal(a.d.querySelectorAll('#parts .figure-stock').length,0);
  assert.deepEqual(a.errors,[]);a.close();
 });
